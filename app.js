@@ -62,20 +62,24 @@ function buildCollections(){
 const root=$("courseCollections");root.replaceChildren();
 const levelTitle={rookie:"🔤 Rookie పాఠాలు",beginner:"🌱 Beginner పాఠాలు",intermediate:"🌿 Intermediate పాఠాలు",advanced:"🚀 Advanced పాఠాలు"};
 const group=document.createElement("div");group.className="collection-group";const h=document.createElement("h3");h.textContent=levelTitle[level];group.append(h);
-if(level==="rookie"){
 const make=(kind,label,desc)=>TUTOR_COURSE.alphabet.filter(x=>x[2]===kind).map(x=>({ta:x[0],say:x[1],te:label,note:desc,rookieKind:kind}));
-const vowels=make("అచ్చులు","హిందీ అచ్చు","అచ్చును గుర్తించి, చేతితో రాయండి.");
-const cons=make("హల్లులు","హిందీ హల్లు","హల్లును గుర్తించి, చేతితో రాయండి.");
-const combos=TUTOR_COURSE.combinations.map(x=>({ta:x[0],say:x[1],te:"అక్షరాల కలయిక",note:"కలయికను గుర్తించి, చేతితో రాయండి.",rookieKind:"గుణింతాలు"}));
-group.append(card("12 అచ్చులు","अ से औ तक • వినడం, పలకడం, రాయడం",vowels),card("18 హల్లులు","హిందీ హల్లులు • వినడం, పలకడం, రాయడం",cons),card("అక్షరాల కలయికలు","హిందీ అక్షరాల కలయికలు • గుర్తించడం, పలకడం, రాయడం",combos));root.append(group);return;
+if(level==="rookie"){
+const v=make("అచ్చులు","హిందీ స్వరం","11 ప్రాథమిక స్వరాలను గుర్తించి, పలికి, రాయండి.");
+const ay=make("అయోగవాహాలు","అయోగవాహం","అనుస్వారం, విసర్గ రూపాలను గుర్తించండి.");
+const c=make("హల్లులు","హిందీ వ్యంజనం","33 ప్రాథమిక హల్లులను గుర్తించి, పలికి, రాయండి.");
+const ex=make("సంయుక్తాక్షరాలు","సంయుక్త వ్యంజనం","क्ष, त्र, ज्ञ, श्र రూపాలను సాధన చేయండి.").concat(make("ఉత్క్షిప్త హల్లులు","ప్రత్యేక హల్లు","ड़, ढ़ ఉచ్చారణను సాధన చేయండి."));
+const combos=TUTOR_COURSE.barakhadi.flatMap(row=>row.forms.map((form,i)=>({ta:form,say:row.pron,te:"బారహ్ ఖడీ • "+row.letter,note:"ఈ రూపాన్ని చదవండి: "+form,rookieKind:"గుణింతాలు"})));
+group.append(card("11 అచ్చులు","स्वर • अ నుండి औ వరకు",v),card("2 అయోగవాహాలు","अं, अः",ay),card("33 హల్లులు","व्यंजन • కవర్గం నుంచి ఊష్మాల వరకు",c),card("4 సంయుక్తాక్షరాలు + 2 ప్రత్యేక హల్లులు","क्ष, त्र, ज्ञ, श्र, ड़, ढ़",ex),card("బారహ్ ఖడీ (గుణింతాలు)","33 హల్లులకు 12 రూపాలు • 396 సాధన అంశాలు",combos));root.append(group);return;
 }
 const lessonSets=(window.TUTOR_LESSONS&&TUTOR_LESSONS[level]&&Array.isArray(TUTOR_LESSONS[level].sets))?TUTOR_LESSONS[level].sets:[];lessonSets.forEach(s=>group.append(card(s.title,s.subtitle,s.items||[])));if(lessonSets.length)root.append(group);
 if(level==="beginner"){
-const a=document.createElement("div");a.className="collection-group";const ah=document.createElement("h3");ah.textContent="🔤 హిందీ అక్షరాలు";a.append(ah);
-const vowels=TUTOR_COURSE.alphabet.filter(x=>x[2]==="అచ్చులు").map(x=>({ta:x[0],say:x[1],te:"హిందీ అచ్చు",note:"అక్షరాన్ని గమనించి పలకండి."}));
-const cons=TUTOR_COURSE.alphabet.filter(x=>x[2]==="హల్లులు").map(x=>({ta:x[0],say:x[1],te:"హిందీ హల్లు",note:"ఈ హల్లును పలికి గుర్తుంచుకోండి."}));
-const combos=TUTOR_COURSE.combinations.map(x=>({ta:x[0],say:x[1],te:"అక్షరాల కలయిక",note:"హల్లు మరియు అచ్చు కలిసిన రూపం."}));
-a.append(card("13 హిందీ అచ్చులు","अ से औ तक",vowels),card("33 హిందీ హల్లులు","హిందీ హల్లులు",cons),card("హిందీ అక్షరాల కలయికలు","का, कि, की, कु మొదలైనవి",combos));root.append(a);
+const a=document.createElement("div");a.className="collection-group";const ah=document.createElement("h3");ah.textContent="🔤 హిందీ వర్ణమాల & బారహ్ ఖడీ";a.append(ah);
+const v=make("అచ్చులు","హిందీ స్వరం","11 ప్రాథమిక స్వరాలు.");
+const ay=make("అయోగవాహాలు","అయోగవాహం","అనుస్వారం, విసర్గ.");
+const c=make("హల్లులు","హిందీ వ్యంజనం","33 ప్రాథమిక హల్లులు.");
+const ex=make("సంయుక్తాక్షరాలు","సంయుక్త వ్యంజనం","నాలుగు సంయుక్తాక్షరాలు.").concat(make("ఉత్క్షిప్త హల్లులు","ప్రత్యేక హల్లు","ड़, ढ़."));
+const combos=TUTOR_COURSE.barakhadi.flatMap(row=>row.forms.map(form=>({ta:form,say:row.pron,te:"బారహ్ ఖడీ • "+row.letter,note:"హల్లుకు అచ్చు/మాత్ర జోడించిన రూపం."})));
+a.append(card("11 స్వరాలు","अ, आ, इ, ई, उ, ऊ, ऋ, ए, ऐ, ओ, औ",v),card("2 అయోగవాహాలు","अं, अः",ay),card("33 వ్యంజనాలు","కవర్గం, చవర్గం, టవర్గం, తవర్గం, పవర్గం, అంతస్థాలు, ఊష్మాలు",c),card("4 సంయుక్త + 2 ప్రత్యేక హల్లులు","क्ष, त्र, ज्ञ, श्र, ड़, ढ़",ex),card("బారహ్ ఖడీ","ప్రతి ప్రాథమిక హల్లుకు 12 రూపాలు",combos));root.append(a);
 }
 const words=document.createElement("div");words.className="collection-group";const wh=document.createElement("h3");wh.textContent="📚 పదజాలం";words.append(wh);
 const vocab=TUTOR_COURSE.words.map(x=>({ta:x[0],say:x[1],te:x[2],note:"పదాన్ని వినండి, అర్థాన్ని గుర్తుంచుకోండి."}));words.append(card("రోజువారీ ముఖ్య పదాలు","కుటుంబం, ఇల్లు, ఆహారం, ప్రయాణం",vocab));root.append(words);
@@ -100,7 +104,7 @@ const old=attempts[index];if(!old||score>old.score)attempts[index]=currentScore;
 if(exact&&!perfectCelebrated){perfectCelebrated=true;playAchievementSound();}
 $("voiceStatus").textContent=(exact?"🏆 అద్భుతం! 100% మ్యాచ్ — Achievement Unlocked!":score>=55?"✅ బాగా పలికారు!":"🔁 మరోసారి ప్రయత్నించండి.")+" గుర్తించిన మాటలు: "+transcript+" • స్కోర్: "+score+"/100";
 }
-function render(){const x=items[index];stopRecognition();currentScore=null;perfectCelebrated=false;$("rookieWrite").classList.toggle("hidden",level!=="rookie");$("rookieIdentify").classList.toggle("hidden",level!=="rookie");const voiceOff=level==="rookie"&&["అచ్చులు","హల్లులు"].includes(x.rookieKind);document.querySelector(".voice-actions").classList.toggle("hidden",voiceOff);$("voiceStatus").classList.toggle("hidden",voiceOff);$("rookieFeedback").textContent="అక్షరాన్ని గమనించి బోర్డుపై వేలితో రాయండి.";
+function render(){const x=items[index];stopRecognition();currentScore=null;perfectCelebrated=false;$("rookieWrite").classList.toggle("hidden",level!=="rookie");$("rookieIdentify").classList.toggle("hidden",level!=="rookie");const voiceOff=level==="rookie"&&["అచ్చులు","హల్లులు","అయోగవాహాలు"].includes(x.rookieKind);document.querySelector(".voice-actions").classList.toggle("hidden",voiceOff);$("voiceStatus").classList.toggle("hidden",voiceOff);$("rookieFeedback").textContent="అక్షరాన్ని గమనించి బోర్డుపై వేలితో రాయండి.";
 if(level==="rookie"){setTimeout(resizeRookiePad,60);const pool=x.rookieKind==="అచ్చులు"?TUTOR_COURSE.alphabet.filter(z=>z[2]==="అచ్చులు").map(z=>z[1]):x.rookieKind==="హల్లులు"?TUTOR_COURSE.alphabet.filter(z=>z[2]==="హల్లులు").map(z=>z[1]):TUTOR_COURSE.combinations.map(z=>z[1]);const correct=x.say;const options=[correct];while(options.length<4){const candidate=pool[Math.floor(Math.random()*pool.length)];if(!options.includes(candidate))options.push(candidate);}options.sort(()=>Math.random()-.5);$("rookieQuestion").textContent="🧠 "+x.ta+" ఈ హిందీ అక్షరానికి సరిపోయే తెలుగు ఉచ్చారణ ఏది?";$("rookieChoices").replaceChildren();$("rookieIdentifyFeedback").textContent="సరైన హిందీ అక్షరాన్ని ఎంచుకోండి.";options.forEach(option=>{const btn=document.createElement("button");btn.type="button";btn.className="rookie-choice";btn.lang="te";btn.textContent=option;btn.onclick=()=>{$("rookieIdentifyFeedback").textContent=option===correct?"✅ సరైన సమాధానం!":"🔁 అది కాదు. మరోసారి ప్రయత్నించండి.";};$("rookieChoices").append(btn);});}pronunciationVisible=false;$("pronunciation").classList.add("hidden");$("togglePronunciation").setAttribute("aria-expanded","false");$("revealIcon").textContent="👁️";$("revealText").textContent="Show";$("lessonStep").textContent="LESSON • "+(index+1)+" / "+items.length;$("phrase").textContent=x.ta;$("pronunciation").textContent=x.say;$("meaning").textContent=x.te;$("explanation").textContent=x.note;$("progressBar").style.width=((index+1)/items.length*100)+"%";$("prevBtn").disabled=index===0;$("prevBtn").style.opacity=index===0?".45":"1";$("voiceStatus").textContent="🔊 వాక్యాన్ని వినండి. తర్వాత ‘విని పలకండి’ నొక్కి హిందీలో చదవండి.";}
 document.querySelectorAll(".level").forEach(b=>{b.type="button";b.setAttribute("aria-label",b.innerText.replace(/\s+/g," ").trim());b.addEventListener("click",()=>{const chosen=b.dataset.level;if(!["rookie","beginner","intermediate","advanced"].includes(chosen))return;level=chosen;document.querySelectorAll(".level").forEach(x=>x.classList.toggle("selected",x===b));openLevel();});});
 $("levelBackBtn").onclick=()=>show("home");
