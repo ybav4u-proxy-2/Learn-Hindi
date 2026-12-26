@@ -68,7 +68,7 @@ const v=make("అచ్చులు","హిందీ స్వరం","11 ప�
 const ay=make("అయోగవాహాలు","అయోగవాహం","అనుస్వారం, విసర్గ రూపాలను గుర్తించండి.");
 const c=make("హల్లులు","హిందీ వ్యంజనం","33 ప్రాథమిక హల్లులను గుర్తించి, పలికి, రాయండి.");
 const ex=make("సంయుక్తాక్షరాలు","సంయుక్త వ్యంజనం","क्ष, त्र, ज्ञ, श्र రూపాలను సాధన చేయండి.").concat(make("ఉత్క్షిప్త హల్లులు","ప్రత్యేక హల్లు","ड़, ढ़ ఉచ్చారణను సాధన చేయండి."));
-const combos=TUTOR_COURSE.barakhadi.flatMap(row=>row.forms.map((form,i)=>({ta:form,say:row.pron,te:"బారహ్ ఖడీ • "+row.letter,note:"ఈ రూపాన్ని చదవండి: "+form,rookieKind:"గుణింతాలు"})));
+const combos=TUTOR_COURSE.barakhadi.flatMap(row=>row.forms.map((form,i)=>({ta:form,say:row.pronunciations[i],te:"బారహ్ ఖడీ • "+row.letter,note:"ఈ రూపాన్ని చదవండి: "+form,rookieKind:"గుణింతాలు"})));
 group.append(card("11 అచ్చులు","स्वर • अ నుండి औ వరకు",v),card("2 అయోగవాహాలు","अं, अः",ay),card("33 హల్లులు","व्यंजन • కవర్గం నుంచి ఊష్మాల వరకు",c),card("4 సంయుక్తాక్షరాలు + 2 ప్రత్యేక హల్లులు","क्ष, त्र, ज्ञ, श्र, ड़, ढ़",ex),card("బారహ్ ఖడీ (గుణింతాలు)","33 హల్లులకు 12 రూపాలు • 396 సాధన అంశాలు",combos));root.append(group);return;
 }
 const lessonSets=(window.TUTOR_LESSONS&&TUTOR_LESSONS[level]&&Array.isArray(TUTOR_LESSONS[level].sets))?TUTOR_LESSONS[level].sets:[];lessonSets.forEach(s=>group.append(card(s.title,s.subtitle,s.items||[])));if(lessonSets.length)root.append(group);
@@ -78,7 +78,7 @@ const v=make("అచ్చులు","హిందీ స్వరం","11 ప�
 const ay=make("అయోగవాహాలు","అయోగవాహం","అనుస్వారం, విసర్గ.");
 const c=make("హల్లులు","హిందీ వ్యంజనం","33 ప్రాథమిక హల్లులు.");
 const ex=make("సంయుక్తాక్షరాలు","సంయుక్త వ్యంజనం","నాలుగు సంయుక్తాక్షరాలు.").concat(make("ఉత్క్షిప్త హల్లులు","ప్రత్యేక హల్లు","ड़, ढ़."));
-const combos=TUTOR_COURSE.barakhadi.flatMap(row=>row.forms.map(form=>({ta:form,say:row.pron,te:"బారహ్ ఖడీ • "+row.letter,note:"హల్లుకు అచ్చు/మాత్ర జోడించిన రూపం."})));
+const combos=TUTOR_COURSE.barakhadi.flatMap(row=>row.forms.map(form=>({ta:form,say:row.pronunciations[i],te:"బారహ్ ఖడీ • "+row.letter,note:"హల్లుకు అచ్చు/మాత్ర జోడించిన రూపం."})));
 a.append(card("11 స్వరాలు","अ, आ, इ, ई, उ, ऊ, ऋ, ए, ऐ, ओ, औ",v),card("2 అయోగవాహాలు","अं, अः",ay),card("33 వ్యంజనాలు","కవర్గం, చవర్గం, టవర్గం, తవర్గం, పవర్గం, అంతస్థాలు, ఊష్మాలు",c),card("4 సంయుక్త + 2 ప్రత్యేక హల్లులు","क्ष, त्र, ज्ञ, श्र, ड़, ढ़",ex),card("బారహ్ ఖడీ","ప్రతి ప్రాథమిక హల్లుకు 12 రూపాలు",combos));root.append(a);
 }
 const words=document.createElement("div");words.className="collection-group";const wh=document.createElement("h3");wh.textContent="📚 పదజాలం";words.append(wh);
