@@ -109,3 +109,5 @@ main{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
   #lesson .meaning h2{font-size:21px}
   #lesson .lesson-nav{margin-top:10px}
 }
+
+.global-back{border:0;background:#eeecff;color:#5548c5;border-radius:12px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}.global-back.hidden{display:none!important}@media(max-width:420px){.global-back{font-size:12px;padding:8px 9px}.topbar{gap:7px}.brand-copy{min-width:0}.brand-copy strong{font-size:13px}}
