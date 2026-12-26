@@ -83,6 +83,10 @@ a.append(card("11 స్వరాలు","अ, आ, इ, ई, उ, ऊ, ऋ, ए
 }
 const words=document.createElement("div");words.className="collection-group";const wh=document.createElement("h3");wh.textContent="📚 పదజాలం";words.append(wh);
 const vocab=TUTOR_COURSE.words.map(x=>({ta:x[0],say:x[1],te:x[2],note:"పదాన్ని వినండి, అర్థాన్ని గుర్తుంచుకోండి."}));words.append(card("రోజువారీ ముఖ్య పదాలు","కుటుంబం, ఇల్లు, ఆహారం, ప్రయాణం",vocab));root.append(words);
+const grammar=document.createElement("div");grammar.className="collection-group";const gh=document.createElement("h3");gh.textContent="📘 హిందీ వ్యాకరణం (Grammar)";grammar.append(gh);
+const grammarItems=TUTOR_COURSE.grammar;grammar.append(card("ముఖ్యమైన వ్యాకరణ అంశాలు","12 ముఖ్య అంశాలు • నిర్వచనం, ఉదాహరణలతో",grammarItems));root.append(grammar);
+const grades=document.createElement("div");grades.className="collection-group";const grh=document.createElement("h3");grh.textContent="🏫 1వ తరగతి నుంచి 10వ తరగతి వరకు — సారాంశం";grades.append(grh);
+TUTOR_COURSE.gradeSummaries.forEach(g=>{const list=[{ta:g.summary,say:g.focus,te:g.telugu,note:"ఉదాహరణ: "+g.example+" ("+g.say+") — "+g.meaning}];grades.append(card(g.grade+"వ తరగతి • "+g.focus,"పాఠశాల హిందీ ముఖ్యాంశాల సంక్షిప్త పునశ్చరణ",list));});root.append(grades);
 const sentences=document.createElement("div");sentences.className="collection-group";const sh=document.createElement("h3");sh.textContent="💬 వాక్యాల సాధన";sentences.append(sh);
 ["beginner","intermediate","advanced"].forEach(l=>{const arr=TUTOR_COURSE.sentences.filter(x=>x[3]===l).map(x=>({ta:x[0],say:x[1],te:x[2],note:"వాక్యాన్ని ముందుగా వినండి. తర్వాత మీరే పలకండి."}));sentences.append(card(({beginner:"ప్రాథమిక వాక్యాలు",intermediate:"మధ్యస్థ వాక్యాలు",advanced:"ఉన్నత వాక్యాలు"})[l],arr.length+" వాక్యాలు",arr));});root.append(sentences);
 }
