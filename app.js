@@ -67,15 +67,15 @@ const make=(kind,label,desc)=>TUTOR_COURSE.alphabet.filter(x=>x[2]===kind).map(x
 const vowels=make("అచ్చులు","హిందీ అచ్చు","అచ్చును గుర్తించి, చేతితో రాయండి.");
 const cons=make("హల్లులు","హిందీ హల్లు","హల్లును గుర్తించి, చేతితో రాయండి.");
 const combos=TUTOR_COURSE.combinations.map(x=>({ta:x[0],say:x[1],te:"అక్షరాల కలయిక",note:"కలయికను గుర్తించి, చేతితో రాయండి.",rookieKind:"గుణింతాలు"}));
-group.append(card("12 అచ్చులు","அ முதல் ஔ வரை • వినడం, పలకడం, రాయడం",vowels),card("18 హల్లులు","மெய்யெழுத்துகள் • వినడం, పలకడం, రాయడం",cons),card("అక్షరాల కలయికలు","உயிர்மெய் • గుర్తించడం, పలకడం, రాయడం",combos));root.append(group);return;
+group.append(card("12 అచ్చులు","अ से औ तक • వినడం, పలకడం, రాయడం",vowels),card("18 హల్లులు","హిందీ హల్లులు • వినడం, పలకడం, రాయడం",cons),card("అక్షరాల కలయికలు","హిందీ అక్షరాల కలయికలు • గుర్తించడం, పలకడం, రాయడం",combos));root.append(group);return;
 }
 const lessonSets=(window.TUTOR_LESSONS&&TUTOR_LESSONS[level]&&Array.isArray(TUTOR_LESSONS[level].sets))?TUTOR_LESSONS[level].sets:[];lessonSets.forEach(s=>group.append(card(s.title,s.subtitle,s.items||[])));if(lessonSets.length)root.append(group);
 if(level==="beginner"){
 const a=document.createElement("div");a.className="collection-group";const ah=document.createElement("h3");ah.textContent="🔤 హిందీ అక్షరాలు";a.append(ah);
 const vowels=TUTOR_COURSE.alphabet.filter(x=>x[2]==="అచ్చులు").map(x=>({ta:x[0],say:x[1],te:"హిందీ అచ్చు",note:"అక్షరాన్ని గమనించి పలకండి."}));
 const cons=TUTOR_COURSE.alphabet.filter(x=>x[2]==="హల్లులు").map(x=>({ta:x[0],say:x[1],te:"హిందీ హల్లు",note:"ఈ హల్లును పలికి గుర్తుంచుకోండి."}));
-const combos=TUTOR_COURSE.combinations.map(x=>({ta:x[0],say:x[1],te:"உயிர்மெய் కలయిక",note:"హల్లు మరియు అచ్చు కలిసిన రూపం."}));
-a.append(card("12 హిందీ అచ్చులు","அ முதல் ஔ வரை",vowels),card("18 హిందీ హల్లులు","மெய்யெழுத்துகள்",cons),card("உயிர்மெய் కలయికలు","க, கா, கி, கீ మొదలైనవి",combos));root.append(a);
+const combos=TUTOR_COURSE.combinations.map(x=>({ta:x[0],say:x[1],te:"అక్షరాల కలయిక",note:"హల్లు మరియు అచ్చు కలిసిన రూపం."}));
+a.append(card("13 హిందీ అచ్చులు","अ से औ तक",vowels),card("33 హిందీ హల్లులు","హిందీ హల్లులు",cons),card("హిందీ అక్షరాల కలయికలు","का, कि, की, कु మొదలైనవి",combos));root.append(a);
 }
 const words=document.createElement("div");words.className="collection-group";const wh=document.createElement("h3");wh.textContent="📚 పదజాలం";words.append(wh);
 const vocab=TUTOR_COURSE.words.map(x=>({ta:x[0],say:x[1],te:x[2],note:"పదాన్ని వినండి, అర్థాన్ని గుర్తుంచుకోండి."}));words.append(card("రోజువారీ ముఖ్య పదాలు","కుటుంబం, ఇల్లు, ఆహారం, ప్రయాణం",vocab));root.append(words);
